@@ -1,0 +1,17 @@
+views:
+  - type: table
+    name: 近期跟进
+    filters:
+      and:
+        - file.folder == "ongoing"
+    groupBy:
+      property: 状态
+      direction: ASC
+    order:
+      - file.name
+      - 状态
+      - 下一步
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

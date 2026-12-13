@@ -1,0 +1,53 @@
+formulas:
+  date_key: if(/^\d{8}/.matches(file.name), file.name.slice(0, 8), file.ctime.format("YYYYMMDD"))
+properties:
+  formula.date_key:
+    displayName: 日期键
+views:
+  - type: yimo
+    name: 表格
+    filters:
+      and:
+        - or:
+            - file.inFolder("raw/inbox")
+            - file.inFolder("diary")
+        - or:
+            - is_diary == true
+            - is_essay == true
+    order:
+      - file.name
+      - title
+      - description
+      - tags
+    sort:
+      - property: formula.date_key
+        direction: DESC
+      - property: is_diary
+        direction: DESC
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 127
+      note.title: 201
+      note.description: 331
+  - type: yimo
+    name: yimo
+    filters:
+      and:
+        - or:
+            - file.inFolder("raw/inbox")
+            - file.inFolder("diary")
+        - or:
+            - is_diary == true
+            - is_essay == true
+    sort:
+      - property: formula.date_key
+        direction: DESC
+      - property: is_diary
+        direction: DESC
+      - property: file.name
+        direction: DESC
+    themeStyle: warm-paper
+    previewLines: 5
+    expandDiary: false
+    showTags: true

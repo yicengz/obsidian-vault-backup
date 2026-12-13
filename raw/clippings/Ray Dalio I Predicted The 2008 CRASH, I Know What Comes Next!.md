@@ -908,4 +908,4 @@ Ketone - https://ketone.com/STEVEN for 30% off your subscription order
 
 - 剪藏于 [[20260904|2026-09-04]]（当日日记有记录）
 - 2026-09-05 蒸馏进 wiki：[[AI泡沫论战]] · [[财富不等于货币]] · [[达利欧的大周期]]
-- 2026-09-05 与 Claude 的观点/预警/历史总结：[[output/chat with ai/Claude 对谈·Dalio DOAC 访谈总结|Claude 对谈·Dalio DOAC 访谈总结]]
+- 2026-09-05 与 Claude 的观点/预警/历史总结：[[Claude 对谈·Dalio DOAC 访谈总结|Claude 对谈·Dalio DOAC 访谈总结]]

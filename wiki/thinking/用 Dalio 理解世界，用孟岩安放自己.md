@@ -6,7 +6,7 @@ tags: [thinking/investing, thinking/self]
 
 # 用 Dalio 理解世界，用孟岩安放自己
 
-> 从 [[达利欧的大周期|Dalio 的 DOAC 访谈]] × [[孟岩]]《无人知晓》/有知有行体系的对读中抽出的 pattern：两个人几乎在说同一套话，只是一个用宏观机制的语言，一个用心性的语言。
+> 从 [[达利欧的大周期|Dalio 的 DOAC 访谈]] × [[wiki/Reading/孟岩|孟岩]]《无人知晓》/有知有行体系的对读中抽出的 pattern：两个人几乎在说同一套话，只是一个用宏观机制的语言，一个用心性的语言。
 
 ## 六处呼应
 
@@ -55,11 +55,11 @@ Dalio 的版本多了半句冷冷的现实主义：热爱归热爱，账要算�
 ## 相关
 
 - [[达利欧的大周期]] · [[财富不等于货币]] · [[AI泡沫论战]] · Dalio 侧蒸馏产物
-- [[孟岩]] · [[有限与无限的游戏]] · [[对水有安全感]] · [[本分]] · [[反脆弱]] · [[反刍]] · 孟岩/张潇雨侧
+- [[wiki/Reading/孟岩|孟岩]] · [[有限与无限的游戏]] · [[对水有安全感]] · [[本分]] · [[反脆弱]] · [[反刍]] · 孟岩/张潇雨侧
 - [[1929→大萧条因果链]] · 大周期在 1929 的那一次展开
 
 ## 来源
 
 - [[raw/clippings/Ray Dalio I Predicted The 2008 CRASH, I Know What Comes Next!|Ray Dalio: I Predicted The 2008 CRASH]]（DOAC 访谈）
-- [[output/chat with ai/Claude 对谈·Dalio DOAC 访谈总结|Claude 对谈·Dalio DOAC 访谈总结]] · 本次对读发生在这场对话里
-- [[孟岩]] 页整档播客蒸馏（E40 够与多 · E44 · E45 等）
+- [[Claude 对谈·Dalio DOAC 访谈总结|Claude 对谈·Dalio DOAC 访谈总结]] · 本次对读发生在这场对话里
+- [[wiki/Reading/孟岩|孟岩]] 页整档播客蒸馏（E40 够与多 · E44 · E45 等）

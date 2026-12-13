@@ -1,0 +1,83 @@
+html.ytx-on .ytp-caption-window-container { display: none !important; }
+
+.ytx-overlay, .ytx-tip, .ytx-dialog, .ytx-toast { font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; }
+.ytx-overlay[hidden], .ytx-box[hidden], .ytx-line[hidden], .ytx-tip[hidden], .ytx-dialog[hidden], .ytx-toast[hidden] { display: none !important; }
+
+.ytx-overlay {
+  position: absolute; left: 0; right: 0; bottom: max(9%, 68px); z-index: 60;
+  display: flex; justify-content: center; pointer-events: none;
+  font-size: var(--ytx-fs, 22px);
+}
+.ytx-box {
+  pointer-events: auto; max-width: 84%;
+  display: flex; flex-direction: column; align-items: center; gap: .12em;
+  padding: .32em .8em .38em; border-radius: 6px;
+  background: rgba(12, 12, 12, .74); color: #fff;
+  text-align: center; line-height: 1.38; cursor: default;
+  user-select: text; -webkit-user-select: text;
+}
+.ytx-box.ytx-zh-top { flex-direction: column-reverse; }
+.ytx-line { text-wrap: balance; }
+.ytx-zh { letter-spacing: .02em; }
+/* 上行为主、下行为副 */
+.ytx-box:not(.ytx-zh-top) .ytx-zh, .ytx-box.ytx-zh-top .ytx-en { font-size: .82em; color: rgba(255, 255, 255, .78); }
+.ytx-word { border-radius: 3px; padding: 0 1px; margin: 0 -1px; cursor: pointer; transition: background .12s; }
+.ytx-word:hover, .ytx-word.ytx-active { background: rgba(255, 255, 255, .24); }
+.ytx-box ::selection { background: rgba(120, 170, 255, .55); }
+
+.ytx-tip {
+  position: absolute; z-index: 61; width: max-content; min-width: 150px; max-width: 320px;
+  padding: 10px 12px; border-radius: 8px;
+  background: rgba(28, 28, 30, .96); color: #ececec; border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+  font-size: 13px; line-height: 1.55; text-align: left;
+  user-select: text; -webkit-user-select: text;
+}
+.ytx-tip-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
+.ytx-tip-head strong { font-size: 15px; font-weight: 600; color: #fff; }
+.ytx-phon, .ytx-muted { color: rgba(255, 255, 255, .5); font-size: 12px; }
+.ytx-trans { color: #fff; }
+.ytx-dict { display: flex; gap: 6px; }
+.ytx-pos { flex: none; color: #d9b36c; font-style: italic; }
+
+.ytx-btn {
+  margin-top: 8px; padding: 4px 12px; border: 0; border-radius: 5px;
+  background: #e8e4da; color: #1c1c1e; font: inherit; font-size: 12px; cursor: pointer;
+}
+.ytx-btn:hover { background: #fff; }
+.ytx-btn.ytx-ghost { background: transparent; color: rgba(255, 255, 255, .7); border: 1px solid rgba(255, 255, 255, .2); }
+.ytx-chip {
+  position: absolute; right: 6px; top: 22px; padding: 1px 8px; border-radius: 10px;
+  border: 1px solid rgba(217, 179, 108, .6); background: transparent; color: #d9b36c;
+  font: inherit; font-size: 11.5px; cursor: pointer;
+}
+
+.ytx-dialog {
+  position: absolute; inset: 0; z-index: 70;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .35);
+}
+.ytx-card {
+  width: min(440px, 86%); max-height: 92%; overflow: auto; box-sizing: border-box;
+  padding: 16px 18px; border-radius: 10px;
+  background: rgba(28, 28, 30, .97); color: #ececec; border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .55);
+  font-size: 13px; line-height: 1.5; text-align: left;
+}
+.ytx-field { position: relative; display: block; margin-bottom: 10px; }
+.ytx-field > span { display: block; margin-bottom: 3px; color: rgba(255, 255, 255, .5); font-size: 11.5px; }
+.ytx-field input, .ytx-field textarea {
+  display: block; width: 100%; box-sizing: border-box; padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 6px;
+  background: rgba(255, 255, 255, .06); color: #fff;
+  font: inherit; line-height: 1.5; resize: vertical; outline: none;
+}
+.ytx-field input:focus, .ytx-field textarea:focus { border-color: rgba(217, 179, 108, .7); }
+.ytx-src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ytx-actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.ytx-check { display: flex; align-items: center; gap: 5px; margin-right: auto; color: rgba(255, 255, 255, .6); font-size: 12px; cursor: pointer; }
+
+.ytx-toast {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 71;
+  padding: 6px 14px; border-radius: 6px; background: rgba(28, 28, 30, .94); color: #ececec; font-size: 13px;
+}

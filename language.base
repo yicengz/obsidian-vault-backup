@@ -22,7 +22,8 @@ views:
         direction: ASC
     columnSize:
       file.name: 178
-      note.title: 155
+      note.description: 537
+      note.language: 123
   - type: cards
     name: 视图
   - type: table

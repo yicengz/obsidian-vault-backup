@@ -3,4 +3,7 @@ views:
     name: 表格
     filters:
       and:
-        - file.folder == "raw/learn"
+        - file.folder.startsWith("raw/learn")
+    order:
+      - file.name
+      - tags

@@ -5,3 +5,13 @@
 
 # Ignore Smart Environment folder
 .smart-env
+
+# xhs-cover（node_modules 由 npm install 重建，不入库）
+ai/skill/xhs-cover/node_modules
+ai/skill/xhs-cover/out
+ai/skill/xhs-cover/.tmp.html
+
+# 播客音频与转录临时目录（避免大文件撑爆仓库或触发 GitHub 100MB 限制）
+attachments/podcast/
+raw/audio_tmp/
+raw/podcast/**/_work/

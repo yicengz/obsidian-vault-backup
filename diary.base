@@ -1,0 +1,18 @@
+views:
+  - type: table
+    name: 表格
+    filters:
+      and:
+        - is_diary == true
+    order:
+      - file.name
+      - title
+      - description
+      - tags
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 127
+      note.title: 201
+      note.description: 331

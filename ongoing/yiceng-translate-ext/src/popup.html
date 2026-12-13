@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 260px; margin: 0; padding: 16px; font: 13px/1.5 -apple-system, "PingFang SC", sans-serif; color: #2b2b2b; background: #faf9f6; }
+  h1 { font-size: 13px; font-weight: 600; margin: 0 0 12px; letter-spacing: .02em; }
+  label.row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; }
+  fieldset { border: 0; border-top: 1px solid #e6e3dc; margin: 8px 0 0; padding: 10px 0 0; }
+  legend { display: none; }
+  .seg { display: flex; gap: 6px; margin: 4px 0 2px; }
+  .seg label { flex: 1; text-align: center; padding: 5px 0; border: 1px solid #d9d5cc; border-radius: 5px; cursor: pointer; }
+  .seg input { display: none; }
+  .seg label:has(input:checked) { background: #2b2b2b; color: #faf9f6; border-color: #2b2b2b; }
+  .field { display: block; margin-top: 8px; color: #77736a; font-size: 12px; }
+  .field input { display: block; width: 100%; box-sizing: border-box; margin-top: 3px; padding: 5px 7px; border: 1px solid #d9d5cc; border-radius: 5px; font: inherit; color: #2b2b2b; background: #fff; }
+  p { margin: 12px 0 0; color: #9a968c; font-size: 11.5px; }
+</style>
+</head>
+<body>
+  <h1>yiceng-translate-ext</h1>
+  <label class="row">双语字幕 <input type="checkbox" id="enabled"></label>
+  <label class="row">悬停字幕时暂停 <input type="checkbox" id="pauseOnHover"></label>
+  <fieldset>
+    <div class="seg">
+      <label><input type="radio" name="order" value="en-top">英上中下</label>
+      <label><input type="radio" name="order" value="zh-top">中上英下</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <label class="field">Obsidian 仓库名 <input id="vault"></label>
+    <label class="field">词条目录 <input id="folder"></label>
+  </fieldset>
+  <p>需先打开 YouTube 播放器的 CC 字幕按钮。</p>
+  <script src="popup.js"></script>
+</body>
+</html>

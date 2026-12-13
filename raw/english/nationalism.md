@@ -8,7 +8,7 @@ is_yiceng_request: true
 
 ## 语境
 
-There seems to be some hope in the air here, but that quickly fades as **nationalism** starts to rise on both sides of the strait and across the ocean.
+There seems to be some hope in the air here, but that quickly fades as **<u>nationalism</u>** starts to rise on both sides of the strait and across the ocean.
 
 > 和解的希望初现，但随着民族主义在海峡两岸以及大洋彼岸同时抬头，希望很快消散了。
 

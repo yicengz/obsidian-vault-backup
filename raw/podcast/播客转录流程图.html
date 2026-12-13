@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>播客单集 → RSS → CDN 音频 → ASR 转录入库 全流程图</title>
+<style>
+  :root{
+    --ink:#1f2329; --sub:#646a73; --line:#c9cdd4;
+    --blue:#2b5cff; --blue-bg:#eef3ff;
+    --green:#1a7f4b; --green-bg:#eaf7f0;
+    --orange:#b25e09; --orange-bg:#fdf3e3;
+    --red:#c0392b; --red-bg:#fdecea;
+    --purple:#6c3fd4; --purple-bg:#f2edff;
+    --card:#ffffff; --page:#f5f6f7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:40px 16px; background:var(--page);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+  header{margin-bottom:28px;}
+  h1{font-size:26px;margin:0 0 8px;letter-spacing:.5px;}
+  .meta{color:var(--sub);font-size:13px;}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px;font-size:12.5px;}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-weight:600;}
+  .tag::before{content:"";width:8px;height:8px;border-radius:50%;}
+  .t-find{background:var(--blue-bg);color:var(--blue);} .t-find::before{background:var(--blue);}
+  .t-cdn{background:var(--orange-bg);color:var(--orange);} .t-cdn::before{background:var(--orange);}
+  .t-asr{background:var(--purple-bg);color:var(--purple);} .t-asr::before{background:var(--purple);}
+  .t-vault{background:var(--green-bg);color:var(--green);} .t-vault::before{background:var(--green);}
+  .t-dead{background:var(--red-bg);color:var(--red);} .t-dead::before{background:var(--red);}
+
+  .phase{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:2px;margin:26px 4px 10px;}
+  .node{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  .node h3{margin:0 0 6px;font-size:15.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .num{
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;
+    font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  .node p{margin:4px 0;font-size:13.5px;color:#3a3f45;}
+  code,.mono{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;background:#f2f3f5;border-radius:6px;padding:1px 6px;word-break:break-all;
+  }
+  .arrow{text-align:center;color:var(--sub);font-size:18px;line-height:1;margin:-6px 0 8px;}
+  .branch{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:720px){.branch{grid-template-columns:1fr;}}
+  .branch .node{margin:0;}
+  .node.dead{border-color:#e6b0aa;background:#fffafa;}
+  .node.dead h3{color:var(--red);}
+  .node.real{border-color:#a9d5bf;background:#f6fdf9;}
+  .node.real h3{color:var(--green);}
+  .pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;}
+  .pill.cdn{background:var(--orange-bg);color:var(--orange);}
+  .pill.asr{background:var(--purple-bg);color:var(--purple);}
+  .pill.find{background:var(--blue-bg);color:var(--blue);}
+  .pill.vault{background:var(--green-bg);color:var(--green);}
+  .kv{font-size:12.5px;color:var(--sub);margin-top:6px;border-top:1px dashed var(--line);padding-top:8px;}
+  .kv b{color:var(--ink);font-weight:600;}
+  .note{
+    border:1px dashed var(--line);border-radius:12px;padding:12px 16px;background:#fafbfc;
+    font-size:12.5px;color:var(--sub);margin-top:8px;
+  }
+  .note b{color:var(--ink);}
+  footer{margin-top:30px;font-size:12px;color:var(--sub);text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>苹果播客单集 → Obsidian 转录笔记：实际跑通的链路</h1>
+    <div class="meta">输入一个 Apple Podcasts 单集链接后，音频是怎么被找到、下载并转成文字的 · 以《面基》E183 等实际任务为例</div>
+    <div class="legend">
+      <span class="tag t-find">发现环节</span>
+      <span class="tag t-cdn">CDN 音频直链</span>
+      <span class="tag t-asr">ASR 语音转录</span>
+      <span class="tag t-vault">本地处理 / 入库</span>
+      <span class="tag t-dead">实测走不通的死路</span>
+    </div>
+  </header>
+
+  <div class="phase">阶段一 · 拿到输入</div>
+  <div class="node">
+    <h3><span class="num">0</span>Apple Podcasts 单集链接 <span class="pill find">发现环节</span></h3>
+    <p>形如 <code>https://podcasts.apple.com/cn/podcast/…/id1552904790</code>。苹果页面本身<b>不直接暴露 RSS 和音频地址</b>，URL 里只有播客节目的数字 ID。</p>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="phase">阶段二 · 发现 RSS 与音频地址（有两条路，实际走了右边）</div>
+  <div class="branch">
+    <div class="node dead">
+      <h3>1A · 理论路径：iTunes 接口换 RSS <span class="pill" style="background:var(--red-bg);color:var(--red);">本批任务未走通</span></h3>
+      <p>用节目 ID 请求 Apple 公开查询接口：</p>
+      <p><code>https://itunes.apple.com/lookup?id=&lt;节目ID&gt;&amp;entity=podcast</code></p>
+      <p>返回 JSON 的 <code>feedUrl</code> 字段即 RSS 地址；解析 RSS 里每个 <code>&lt;item&gt;</code> 的 <code>&lt;enclosure url&gt;</code> 可拿到音频。</p>
+      <div class="kv"><b>实测坑：</b>本系列涉及的自建 RSS（feed.xyzfm.space）本地请求被七牛 Tengine 的 IP 白名单挡回 403；小宇宙 <code>/rss/&lt;id&gt;</code> 返回 404；网页抓取只剩无 enclosure 的陈旧快照。</div>
+    </div>
+    <div class="node real">
+      <h3>1B · 实际路径：小宇宙单集页内嵌 JSON <span class="pill find">发现环节</span></h3>
+      <p>匿名 <code>curl</code> 带普通浏览器 UA 抓取小宇宙单集页 HTML，解析页面里的：</p>
+      <p><code>&lt;script id="__NEXT_DATA__"&gt;</code> 一段 JSON</p>
+      <p>递归定位目标 episode 对象，直接读出 <code>title / duration / pubDate / shownotes</code> 和音频字段 <code>enclosure.url</code>、<code>mediaKey</code>、<code>media.size</code>。无需登录、无需 cookie。</p>
+      <div class="kv"><b>等价于 RSS 里 enclosure 的作用：</b>一步到位拿到音频直链和元数据，跳过了被封的 RSS。</div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="node">
+    <h3><span class="num">2</span>CDN 音频直链 <span class="pill cdn">CDN</span></h3>
+    <p>解析出的地址挂在播客托管商的对象存储 CDN 上，形如：</p>
+    <p><code>https://media.xyzcdn.net/&lt;节目ID&gt;/&lt;mediaKey&gt;.m4a</code></p>
+    <p>对该直链发 HTTP GET 返回 <b>200 且支持全量匿名下载</b>（E183 实测 102.4 MB m4a，半分钟左右拉完）。CDN 负责把源站音频分发到就近节点，下载不经过苹果服务器。</p>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="phase">阶段三 · 本地加工，为转录做准备</div>
+  <div class="node">
+    <h3><span class="num">3</span>ffmpeg 压缩转码 <span class="pill vault">本地处理</span></h3>
+    <p>原始 m4a 转成单声道、64 kbps、48 kHz 的 MP3：</p>
+    <p><code>ffmpeg -i ep.m4a -ac 1 -codec:a libmp3lame -b:a 64k ep_64k.mp3</code></p>
+    <p>E183 从 102 MB 压到约 50 MB，时长 1:45:25 不变。人声转录单声道足够，且满足妙记单文件 ≤6 小时、≤6 GB 的限制。</p>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="phase">阶段四 · 上传与 ASR 自动转录</div>
+  <div class="node">
+    <h3><span class="num">4</span>上传飞书云盘，换取 file_token <span class="pill vault">本地处理</span></h3>
+    <p><code>lark-cli drive +upload --file ep_64k.mp3</code> → 返回云盘文件标识 <code>file_token</code>，作为转录服务的取件凭证。</p>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="node">
+    <h3><span class="num">5</span>创建飞书妙记，触发 ASR <span class="pill asr">ASR 转录</span></h3>
+    <p><code>lark-cli minutes +upload --file-token &lt;file_token&gt;</code> → 返回 <code>minute_token</code>，服务端异步跑全自动语音处理：</p>
+    <p>① 语音识别（语音 → 文字）　② 说话人分离（自动切成 Speaker 1 / Speaker 2 …）　③ 对齐毫秒级时间戳</p>
+    <div class="kv"><b>说明：</b>转录能力来自飞书妙记的云端 ASR 服务，本地不跑语音模型；这一步只提交任务，不立即出稿。</div>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="node">
+    <h3><span class="num">6</span>轮询任务状态，取回逐字稿 <span class="pill asr">ASR 转录</span></h3>
+    <p><code>lark-cli minutes +detail --wait-ready --transcript</code> 轮询到转写完成，逐字稿落地为本地 <code>transcript.txt</code>，每段格式：</p>
+    <p><code>Speaker 1 00:14:45.330</code> 下接该段正文，全文 314 段。</p>
+  </div>
+  <div class="arrow">▼</div>
+
+  <div class="phase">阶段五 · 人工校对与组装入库（ASR 不负责的部分）</div>
+  <div class="node">
+    <h3><span class="num">7</span>通读内证说话人 + 编写 cfg <span class="pill vault">本地处理</span></h3>
+    <p>机器只给 Speaker 编号，不给真名。通读全稿靠称呼和自述锁定身份（本集实证：Speaker 1 = 老钱，Speaker 2 = 江岳），再写导读配置：关键词、全文摘要、发言总结、章节（时间戳必须命中真实段边界）、问答回顾。</p>
+    <div class="kv"><b>铁律：</b>逐字稿正文一字不改，ASR 认错的名字（如把「老钱」识成「老秦」、「学姐」识成「齐雪」）原样保留，只在段头映射真名。</div>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="node">
+    <h3><span class="num">8</span>脚本组装 + 校验 <span class="pill vault">本地处理</span></h3>
+    <p><code>build_note.py</code> 按 cfg 拼出完整 Markdown；校验脚本核对：正文段数 = 源逐字稿 314 段、章节时间戳全部命中段边界、无 Speaker 残留、导读不碰黑名单用语、frontmatter 四字段体例与目录内其他笔记一致。</p>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="node" style="border-color:#a9d5bf;background:#f6fdf9;">
+    <h3><span class="num" style="background:var(--green);">9</span>写入 Obsidian vault <span class="pill vault">入库</span></h3>
+    <p>成品落到 <code>raw/podcast/面基/E183.咱们80后：一个代际与中国追赶的40年.md</code>，独立回读验收后交付。</p>
+  </div>
+
+  <div class="note">
+    <b>两个你点名的技术问题：</b><br>
+    · <b>CDN 地址：用了。</b>音频不从苹果或 RSS 平台中转，最终下载的是托管 CDN（media.xyzcdn.net）上的 m4a 直链，匿名 200 全量可取。<br>
+    · <b>ASR：用了，但在云端。</b>本地只做下载、ffmpeg 压缩和文本组装；语音转文字、说话人分离、时间戳对齐全部由飞书妙记的 ASR 服务完成，人工只负责说话人身份考证和导读写作。
+  </div>
+
+  <footer>依据本仓库实际执行的播客转录流水线整理 · 2026-11-25</footer>
+</div>
+</body>
+</html>
