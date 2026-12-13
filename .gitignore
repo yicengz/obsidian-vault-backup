@@ -15,3 +15,9 @@ ai/skill/xhs-cover/.tmp.html
 attachments/podcast/
 raw/audio_tmp/
 raw/podcast/**/_work/
+
+# 视频类大文件（只保留在 iCloud，不入库）
+*.mov
+*.mp4
+*.mkv
+
