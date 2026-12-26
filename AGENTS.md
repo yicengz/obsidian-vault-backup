@@ -51,7 +51,7 @@ system/       工具配置，不是笔记
 - 更新日记（"更新今天的日记"、"补一下这两天的日记"）→ [[ai/skill/diary-update/SKILL|diary-update]]
 - 同步 flomo（"同步 flomo"、"导入 flomo"）→ [[ai/skill/flomo-sync/SKILL|flomo-sync]]
 - 保存播客问答（"保存播客问答"、"把这期播客问答存起来"）→ [[ai/skill/podcast-qa/SKILL|podcast-qa]]
-- 播客转录（"转录这期播客"、"把播客转成文字"、"跑一下 ASR"）→ [[ai/skill/podcast-asr/SKILL|podcast-asr]]
+- 播客转录（"转录这期播客"、"把播客转成文字"、"跑一下 ASR"）→ **默认使用火山引擎豆包语音识别 API（本机 `~/.local/bin/volc-asr`）**，不再使用旧版飞书妙记流程；操作详看 [[ai/skill/podcast-asr/SKILL|podcast-asr]]，体例规范见 [[raw/podcast/播客转录 SOP（Prompt 可复用）|播客转录 SOP]]
 - 把概念画成解释图（"把这个概念画出来"、"做个解释图"、"出张图"）→ [[ai/skill/concept-sketch/SKILL|concept-sketch]]
 - 公众号文章转小红书图文（"做成小红书图文"、"出小红书图片"、"这篇转小红书"）→ [[ai/skill/xhs-cover/SKILL|xhs-cover]]
 - 圆桌讨论 prompt → [[ai/skill/圆桌讨论Prompt|圆桌讨论Prompt]]
@@ -168,6 +168,7 @@ AI 对话存到 `ai/<工具>/`，格式按 [[ai/skill/chat-archive-summary/SKILL
 - **"新建一个时间戳日记"**：建在 `raw/inbox/YYYYMMDDHHMMSS.md`，HHMMSS 用当前时间
 - **"把这段对话存起来"**：按 [[ai/skill/chat-archive-summary/SKILL|chat-archive-summary]]，存到 `ai/<工具>/`
 - **"写一篇公众号"**：建在 `output/`，命名 `VX公众号 [channel] [主题].md`
+- **"转录播客" / 播客转文字**：**默认调用火山引擎豆包语音识别 API（本机 `volc-asr`）**，按 [[ai/skill/podcast-asr/SKILL|podcast-asr]] 执行（先解析最终音频 CDN 直链再提交，凭据位于 `~/.config/volc-asr/credentials.json`）；成稿落库 `raw/podcast/<节目名>/`，体例参照同目录已有笔记与 [[raw/podcast/播客转录 SOP（Prompt 可复用）|播客转录 SOP]]（SOP 中旧的飞书妙记转写步骤已由豆包 ASR 替代）
 - **用户引用日期或时间戳**（如 "20260505"）：先搜 `diary/` 和 `raw/inbox/`
 - **用户引用概念名**：先搜 `wiki/`
 
