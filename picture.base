@@ -6,6 +6,9 @@ views:
         - file.ext != "md"
     order:
       - file.name
+    sort:
+      - property: file.ctime
+        direction: DESC
     image: file.file
     imageFit: ""
     cardSize: 180
